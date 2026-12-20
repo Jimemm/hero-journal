@@ -1,0 +1,61 @@
+/* Bookmark sheet: screen preview and print layout */
+
+.page.wide { max-width: 52rem; }
+
+.bm-form { margin-top: 1.5rem; display: grid; gap: 1rem; }
+.bm-form fieldset {
+  border: 1px solid var(--light);
+  background: var(--card);
+  margin: 0;
+  padding: .9rem 1.1rem 1rem;
+}
+.bm-form legend {
+  font-family: var(--smallcaps);
+  font-size: 1.15rem;
+  padding: 0 .4rem;
+  color: var(--ink);
+}
+.bm-names { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .7rem 1rem; }
+.bm-names label { display: grid; gap: .2rem; font-size: .9rem; color: var(--muted); font-style: italic; }
+.bm-names input {
+  font: inherit;
+  font-style: normal;
+  font-size: 1.05rem;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--light);
+  padding: .45rem .6rem;
+  min-width: 0;
+}
+.bm-names input:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+.bm-names input:disabled { opacity: .5; }
+.bm-same, .bm-paper label { font-size: .95rem; display: inline-flex; align-items: center; gap: .4rem; }
+.bm-same { margin-top: .7rem; }
+.bm-paper { display: flex; gap: 1.5rem; }
+.bm-print {
+  justify-self: start;
+  font-family: var(--smallcaps);
+  font-size: 1.2rem;
+  color: #fbf3e2;
+  background: #6b1a1f;
+  border: 1px solid #4a1015;
+  padding: .55rem 1.4rem;
+  cursor: pointer;
+}
+.bm-print:hover { background: #7e2a2a; }
+.bm-print:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.bm-help { margin: 0; padding-left: 1.2rem; font-size: .92rem; color: var(--muted); }
+.bm-help li { margin: .2rem 0; }
+.bm-preview-label { font-family: var(--smallcaps); color: var(--muted); margin: 2rem 0 .6rem; }
+
+/* Sheet: four 50 x 200 mm bookmarks side by side, cut marks above and below.
+   The SVG is drawn in millimetres; on screen it scales to the column width. */
+.sheet { width: 100%; }
+.sheet svg { display: block; width: 100%; height: auto; max-width: 30rem; margin: 0 auto; }
+
+@media print {
+  html, body { background: #fff !important; margin: 0; }
+  .no-print, footer { display: none !important; }
+  .page, .page.wide { max-width: none; margin: 0; padding: 0; }
+  .sheet svg { max-width: none; margin: 0; }
+}

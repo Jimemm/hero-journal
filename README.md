@@ -6,7 +6,7 @@ The QR code on page 3 of the book opens **https://hero.jimemm.com**.
 | Section | Path | Status |
 |---|---|---|
 | Examples: pages filled in by a sample hero | `/examples/` | coming soon |
-| Bookmarks to print and cut | `/bookmarks/` | coming soon |
+| Bookmarks to print and cut (cover style, hero name, 4 per A4/Letter sheet) | `/bookmarks/` | live |
 | Portrait generator (36 × 36 mm print for the p3 frame) | `/generator/` | coming soon |
 
 ## How it is built
