@@ -4,21 +4,95 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Portrait Generator: The Chronicle of</title>
+  <meta name="description" content="Create a painted portrait of your hero, or upload your own art, and print it at 36 × 36 mm for the frame on page 3 of The Chronicle of: A Hero’s Journal.">
   <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="generator.css">
 </head>
 <body>
-  <main class="page">
-    <a class="back" href="../">&larr; Back to the companion pages</a>
-    <div class="card tab-character">
-      <h2>Portrait Generator</h2>
-      <p>Create your hero’s portrait and print it for the frame on page 3 (36 &times; 36 mm).</p>
-    </div>
-    <p class="forging">This page is still being forged. Check back soon.</p>
-    <footer>
-      <p>This site sets no cookies and has no tracking.</p>
+  <main class="page wide">
+    <a class="back no-print" href="../">&larr; Back to the companion pages</a>
+
+    <section class="no-print">
+      <div class="card tab-character">
+        <h2>Portrait Generator</h2>
+        <p>Paint a portrait of your hero, or use your own art, then print it for the frame on page 3. Printed size: 36 &times; 36 mm.</p>
+      </div>
+
+      <div class="gen-tabs" role="tablist" aria-label="How to make the portrait">
+        <button role="tab" id="tab-paint" aria-selected="true" aria-controls="panel-paint">Painted portrait</button>
+        <button role="tab" id="tab-upload" aria-selected="false" aria-controls="panel-upload">Use your own image</button>
+        <button role="tab" id="tab-classic" aria-selected="false" aria-controls="panel-classic">Classic style</button>
+      </div>
+
+      <!-- Painted -->
+      <div class="gen-panel" id="panel-paint" role="tabpanel" aria-labelledby="tab-paint">
+        <form id="paint-form" class="gen-fields" autocomplete="off"></form>
+        <div class="gen-actions">
+          <button type="button" class="gen-btn gen-primary" id="btn-paint">Paint my hero</button>
+          <button type="button" class="gen-btn" id="btn-random">Surprise me</button>
+        </div>
+        <p class="gen-status" id="paint-status" aria-live="polite"></p>
+        <details class="gen-fallback" id="fallback">
+          <summary>Paint it with another AI tool instead</summary>
+          <p>Copy this description into an AI image tool you already use, save the picture it makes, then upload it under <em>Use your own image</em>. Check that tool’s age rules first.</p>
+          <textarea id="prompt-text" readonly rows="6"></textarea>
+          <button type="button" class="gen-btn" id="btn-copy">Copy the description</button>
+        </details>
+      </div>
+
+      <!-- Upload -->
+      <div class="gen-panel" id="panel-upload" role="tabpanel" aria-labelledby="tab-upload" hidden>
+        <label class="gen-drop" id="drop">
+          <input type="file" id="file" accept="image/*">
+          <span><strong>Choose an image</strong> or drop it here. A drawing, a painting, a photo of your miniature: anything works. It stays on your device.</span>
+        </label>
+      </div>
+
+      <!-- Classic -->
+      <div class="gen-panel" id="panel-classic" role="tabpanel" aria-labelledby="tab-classic" hidden>
+        <p class="forging">The classic builder, in the style of the portraits on page 74, is still being forged.</p>
+      </div>
+
+      <!-- Result -->
+      <div class="gen-result" id="result" hidden>
+        <h3>Your portrait</h3>
+        <div class="gen-result-grid">
+          <div class="gen-crop-wrap">
+            <canvas id="crop" width="640" height="640" aria-label="Portrait crop. Drag to move, use the slider to zoom."></canvas>
+            <label class="gen-zoom">Zoom <input type="range" id="zoom" min="1" max="3" step="0.01" value="1"></label>
+            <p class="gen-hint">Drag the picture to place the face in the square.</p>
+          </div>
+          <div class="gen-out">
+            <fieldset>
+              <legend>Print</legend>
+              <label>Copies
+                <select id="copies">
+                  <option value="1">1</option><option value="2">2</option><option value="4" selected>4</option><option value="6">6</option>
+                </select>
+              </label>
+              <div class="gen-paper">
+                <label><input type="radio" name="paper" value="A4" checked> A4</label>
+                <label><input type="radio" name="paper" value="letter"> US Letter</label>
+              </div>
+              <button type="button" class="gen-btn gen-primary" id="btn-print">Print portraits</button>
+            </fieldset>
+            <button type="button" class="gen-btn" id="btn-png">Download as image (PNG)</button>
+            <p class="gen-hint">Print at <strong>Actual size</strong> (100%). The image download also works as an avatar for online play.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="sheet" id="sheet" aria-hidden="true"></div>
+
+    <footer class="no-print">
+      <p>Uploaded images and names stay in your browser. For a painted portrait, only your menu choices are sent to the painting service (Cloudflare Workers AI, FLUX.1 schnell); a scrambled visitor code is kept for one day to share the daily paintings fairly.</p>
       <p>Unofficial companion to <em>The Chronicle of: A Hero’s Journal</em>. Not affiliated with or endorsed by Wizards of the Coast.</p>
-      <p>Code under the MIT License. Text and art under CC BY-NC 4.0. <a href="https://github.com/Jimemm/hero-journal">Source on GitHub</a>.</p>
+      <p>Code under the MIT License. <a href="https://github.com/Jimemm/hero-journal">Source on GitHub</a>.</p>
     </footer>
   </main>
+  <script src="options.js"></script>
+  <script src="prompt-core.js"></script>
+  <script src="generator.js"></script>
 </body>
 </html>

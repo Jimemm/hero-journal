@@ -1,0 +1,77 @@
+.page.wide { max-width: 52rem; }
+
+.gen-tabs { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1.75rem 0 0; border-bottom: 1px solid var(--light); }
+.gen-tabs button {
+  font-family: var(--smallcaps); font-size: 1.1rem; color: var(--muted);
+  background: none; border: 1px solid transparent; border-bottom: none;
+  padding: .5rem .9rem; cursor: pointer; margin-bottom: -1px;
+}
+.gen-tabs button[aria-selected="true"] { color: var(--ink); background: var(--card); border-color: var(--light); }
+.gen-tabs button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+.gen-panel { background: var(--card); border: 1px solid var(--light); border-top: none; padding: 1.1rem 1.1rem 1.2rem; }
+
+.gen-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr)); gap: .75rem 1rem; }
+.gen-fields label { display: grid; gap: .2rem; font-size: .9rem; color: var(--muted); font-style: italic; }
+.gen-fields select, .gen-out select {
+  font: inherit; font-style: normal; font-size: 1rem; color: var(--ink);
+  background: var(--paper); border: 1px solid var(--light); padding: .4rem .5rem; min-width: 0;
+}
+.gen-fields select:focus, .gen-out select:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+
+.gen-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.1rem; }
+.gen-btn {
+  font-family: var(--smallcaps); font-size: 1.1rem; color: var(--ink);
+  background: var(--paper); border: 1px solid var(--light); padding: .5rem 1.1rem; cursor: pointer;
+}
+.gen-btn:hover { border-color: var(--gold); }
+.gen-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.gen-primary { color: #fbf3e2; background: #6b1a1f; border-color: #4a1015; }
+.gen-primary:hover { background: #7e2a2a; }
+.gen-btn:disabled { opacity: .5; cursor: wait; }
+
+.gen-status { min-height: 1.4em; margin: .7rem 0 0; font-style: italic; color: var(--muted); }
+.gen-status.err { color: #9b2c2c; }
+
+.gen-fallback { margin-top: .8rem; border-top: 1px dashed var(--light); padding-top: .7rem; }
+.gen-fallback summary { cursor: pointer; color: var(--muted); }
+.gen-fallback p { font-size: .95rem; }
+.gen-fallback textarea {
+  width: 100%; font: .9rem/1.45 var(--serif); color: var(--ink); background: var(--paper);
+  border: 1px solid var(--light); padding: .5rem; resize: vertical; margin-bottom: .5rem;
+}
+
+.gen-drop {
+  display: grid; place-items: center; text-align: center; gap: .5rem;
+  border: 2px dashed var(--light); padding: 2rem 1rem; cursor: pointer; color: var(--muted);
+}
+.gen-drop.over { border-color: var(--gold); background: var(--paper); }
+.gen-drop input { max-width: 100%; }
+
+.gen-result { margin-top: 2rem; }
+.gen-result h3 { font-family: var(--smallcaps); font-weight: 400; font-size: 1.3rem; margin: 0 0 .75rem; }
+.gen-result-grid { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+@media (max-width: 40rem) { .gen-result-grid { grid-template-columns: 1fr; } }
+.gen-crop-wrap canvas {
+  width: 100%; height: auto; aspect-ratio: 1; display: block;
+  border: 1px solid var(--light); background: #222; touch-action: none; cursor: grab;
+}
+.gen-crop-wrap canvas:active { cursor: grabbing; }
+.gen-zoom { display: flex; align-items: center; gap: .6rem; margin-top: .5rem; color: var(--muted); font-style: italic; }
+.gen-zoom input { flex: 1; }
+.gen-hint { font-size: .9rem; color: var(--muted); margin: .4rem 0 0; }
+.gen-out { display: grid; gap: .8rem; }
+.gen-out fieldset { border: 1px solid var(--light); background: var(--card); margin: 0; padding: .8rem 1rem 1rem; display: grid; gap: .7rem; }
+.gen-out legend { font-family: var(--smallcaps); font-size: 1.15rem; padding: 0 .4rem; }
+.gen-out label { display: flex; align-items: center; gap: .5rem; }
+.gen-paper { display: flex; gap: 1.4rem; }
+
+.sheet { display: none; }
+
+@media print {
+  html, body { background: #fff !important; margin: 0; }
+  .no-print, footer { display: none !important; }
+  .page, .page.wide { max-width: none; margin: 0; padding: 0; }
+  .sheet { display: block; }
+  .sheet svg { display: block; }
+}

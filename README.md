@@ -7,7 +7,10 @@ The QR code on page 3 of the book opens **https://hero.jimemm.com**.
 |---|---|---|
 | Examples: pages filled in by a sample hero | `/examples/` | coming soon |
 | Bookmarks: 7 designs (cover + one per section), pick up to 4, hero name, A4/Letter | `/bookmarks/` | live |
-| Portrait generator (36 × 36 mm print for the p3 frame) | `/generator/` | coming soon |
+| Portrait generator: painted portraits (Cloudflare worker), own image upload, crop, 36 × 36 mm print, PNG | `/generator/` | live (painting needs the worker URL) |
+
+## Generated files
+Run `python3 tools/build.py` after editing `generator/options.json`, `generator/prompt-core.js` or `worker/handler.js`. It writes `generator/options.js` and `worker/worker.js`.
 
 ## How it is built
 - Plain static HTML and CSS, served by GitHub Pages. No build step, no backend,
