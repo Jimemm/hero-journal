@@ -9,12 +9,7 @@
   margin: 0;
   padding: .9rem 1.1rem 1rem;
 }
-.bm-form legend {
-  font-family: var(--smallcaps);
-  font-size: 1.15rem;
-  padding: 0 .4rem;
-  color: var(--ink);
-}
+.bm-form legend { padding: 0 .4rem; }
 .bm-names { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .7rem 1rem; }
 .bm-names label { display: grid; gap: .2rem; font-size: .9rem; color: var(--muted); font-style: italic; }
 .bm-names input {
@@ -47,6 +42,58 @@
 .bm-help { margin: 0; padding-left: 1.2rem; font-size: .92rem; color: var(--muted); }
 .bm-help li { margin: .2rem 0; }
 .bm-preview-label { font-family: var(--smallcaps); color: var(--muted); margin: 2rem 0 .6rem; }
+
+/* Catalogue of designs */
+.bm-step { margin-top: 1.75rem; }
+.bm-step h3, .bm-form legend {
+  font-family: var(--smallcaps);
+  font-weight: 400;
+  font-size: 1.2rem;
+  color: var(--ink);
+}
+.bm-step h3 { margin: 0 0 .75rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .8rem; }
+.bm-count { font-family: var(--serif); font-style: italic; font-size: .95rem; color: var(--muted); }
+.bm-catalog {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6.4rem, 1fr));
+  gap: .9rem .7rem;
+}
+.bm-item {
+  position: relative;
+  display: grid;
+  gap: .35rem;
+  justify-items: center;
+  padding: .45rem .35rem .5rem;
+  background: var(--card);
+  border: 1px solid var(--light);
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+  text-align: center;
+}
+.bm-item svg { width: 100%; max-width: 5.2rem; height: auto; display: block; }
+.bm-item .bm-label { font-size: .9rem; line-height: 1.2; }
+.bm-item:hover { border-color: var(--gold); }
+.bm-item:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.bm-item[aria-pressed="true"] { border: 2px solid var(--gold); padding: calc(.45rem - 1px) calc(.35rem - 1px) calc(.5rem - 1px); background: var(--paper); }
+.bm-item .bm-order {
+  position: absolute; top: -.6rem; right: -.5rem;
+  width: 1.6rem; height: 1.6rem; border-radius: 50%;
+  display: none; align-items: center; justify-content: center;
+  background: #6b1a1f; color: #fbf3e2; font-size: .95rem; font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0,0,0,.3);
+}
+.bm-item[aria-pressed="true"] .bm-order { display: flex; }
+.bm-limit { margin: .6rem 0 0; color: #7e2a2a; font-style: italic; }
+.bm-main-name { display: grid; gap: .2rem; font-size: .9rem; color: var(--muted); font-style: italic; }
+.bm-main-name input, .bm-names input {
+  font: inherit; font-style: normal; font-size: 1.05rem; color: var(--ink);
+  background: var(--paper); border: 1px solid var(--light); padding: .45rem .6rem; min-width: 0;
+}
+.bm-main-name input:focus, .bm-names input:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+.bm-names { margin-top: .7rem; }
+.bm-print:disabled { opacity: .45; cursor: not-allowed; }
+.bm-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 
 /* Sheet: four 50 x 200 mm bookmarks side by side, cut marks above and below.
    The SVG is drawn in millimetres; on screen it scales to the column width. */

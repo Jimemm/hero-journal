@@ -6,7 +6,7 @@ The QR code on page 3 of the book opens **https://hero.jimemm.com**.
 | Section | Path | Status |
 |---|---|---|
 | Examples: pages filled in by a sample hero | `/examples/` | coming soon |
-| Bookmarks to print and cut (cover style, hero name, 4 per A4/Letter sheet) | `/bookmarks/` | live |
+| Bookmarks: 7 designs (cover + one per section), pick up to 4, hero name, A4/Letter | `/bookmarks/` | live |
 | Portrait generator (36 × 36 mm print for the p3 frame) | `/generator/` | coming soon |
 
 ## How it is built
@@ -27,3 +27,4 @@ Every printed copy points at `hero.jimemm.com`, forever.
 - Code: MIT (`LICENSE`)
 - Text and art: CC BY-NC 4.0 (`LICENSE-CONTENT.md`)
 - Fonts: SIL Open Font License 1.1 (`CREDITS.md`)
+- Icons in the bookmark scenes: CC BY 3.0, game-icons.net (`CREDITS.md`)

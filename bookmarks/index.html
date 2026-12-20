@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bookmarks: The Chronicle of</title>
-  <meta name="description" content="Print bookmarks for your hero, styled like the cover of The Chronicle of: A Hero’s Journal. Type your heroes’ names, print and cut.">
+  <meta name="description" content="Bookmarks for every section of The Chronicle of: A Hero’s Journal. Pick up to four, add your hero’s name, print and cut.">
   <link rel="stylesheet" href="../assets/css/site.css">
   <link rel="stylesheet" href="bookmarks.css">
 </head>
@@ -15,45 +15,51 @@
     <section class="no-print">
       <div class="card tab-locations">
         <h2>Bookmarks</h2>
-        <p>Four bookmarks per sheet, 5 &times; 20 cm, styled like the cover of your journal. Type a hero’s name on each, or leave a plate empty and write the name by hand.</p>
+        <p>One bookmark for each section of your journal, plus one in the style of its cover. Pick up to four, add your hero’s name, and print them on one sheet. Each bookmark is 5 &times; 20 cm.</p>
+      </div>
+
+      <div class="bm-step">
+        <h3>1. Choose up to four <span class="bm-count" id="bm-count" aria-live="polite">0 of 4 chosen</span></h3>
+        <div class="bm-catalog" id="bm-catalog" role="group" aria-label="Bookmark designs"></div>
+        <p class="bm-limit" id="bm-limit" aria-live="polite" hidden>A sheet holds four. Remove one to choose another.</p>
       </div>
 
       <form class="bm-form" id="bm-form" autocomplete="off">
         <fieldset>
-          <legend>Names on the bookmarks</legend>
-          <div class="bm-names">
-            <label>Bookmark 1 <input type="text" name="n0" maxlength="40" placeholder="Your hero’s name"></label>
-            <label>Bookmark 2 <input type="text" name="n1" maxlength="40" placeholder="Same, or a party member"></label>
-            <label>Bookmark 3 <input type="text" name="n2" maxlength="40" placeholder="Leave empty to write by hand"></label>
-            <label>Bookmark 4 <input type="text" name="n3" maxlength="40"></label>
-          </div>
-          <label class="bm-same"><input type="checkbox" name="same" checked> Use the first name on all four</label>
+          <legend>2. Hero’s name</legend>
+          <label class="bm-main-name">Name on the bookmarks
+            <input type="text" name="name" maxlength="40" placeholder="Leave empty to write it by hand">
+          </label>
+          <label class="bm-same"><input type="checkbox" name="different"> A different name on each bookmark (for the whole party)</label>
+          <div class="bm-names" id="bm-names" hidden></div>
         </fieldset>
         <fieldset>
-          <legend>Paper</legend>
+          <legend>3. Paper</legend>
           <div class="bm-paper">
             <label><input type="radio" name="paper" value="A4" checked> A4</label>
             <label><input type="radio" name="paper" value="letter"> US Letter</label>
           </div>
         </fieldset>
-        <button type="button" id="bm-print" class="bm-print">Print the sheet</button>
+        <button type="button" id="bm-print" class="bm-print" disabled>Print the sheet</button>
         <ul class="bm-help">
           <li>In the print window choose <strong>Actual size</strong> (100%), not “Fit to page”, so each bookmark comes out 5 &times; 20 cm.</li>
-          <li>Thick matte paper (200–300 g/m²) works best. The leather background uses a lot of ink.</li>
+          <li>Thick matte paper (200–300 g/m²) works best. The coloured backgrounds use a lot of ink.</li>
           <li>Cut along the short marks at the top and bottom edges of the sheet. Neighbouring bookmarks share one cut.</li>
         </ul>
       </form>
-      <p class="bm-preview-label">Preview</p>
+      <p class="bm-preview-label">Your sheet</p>
     </section>
 
     <div class="sheet" id="sheet" aria-label="Bookmark sheet preview"></div>
 
     <footer class="no-print">
       <p>Your names stay in your browser. Nothing is sent or stored.</p>
+      <p>Icons by Lorc, Delapouite and contributors from <a href="https://game-icons.net">game-icons.net</a>, CC BY 3.0, recoloured and arranged into scenes.</p>
       <p>Unofficial companion to <em>The Chronicle of: A Hero’s Journal</em>. Not affiliated with or endorsed by Wizards of the Coast.</p>
-      <p>Code under the MIT License. Bookmark design under CC BY-NC 4.0. <a href="https://github.com/Jimemm/hero-journal">Source on GitHub</a>.</p>
+      <p>Code under the MIT License. Bookmark designs under CC BY-NC 4.0 (the icons in them stay CC BY 3.0). <a href="https://github.com/Jimemm/hero-journal">Source on GitHub</a>.</p>
     </footer>
   </main>
+  <script src="icons.js"></script>
   <script src="bookmarks.js"></script>
 </body>
 </html>
