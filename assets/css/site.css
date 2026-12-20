@@ -1,0 +1,216 @@
+/* Hero Journal companion site
+   Fonts and colours match the printed book (EB Garamond + IM Fell English). */
+
+@font-face { font-family: "EB Garamond"; src: url("../fonts/eb-garamond-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "EB Garamond"; src: url("../fonts/eb-garamond-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "EB Garamond"; src: url("../fonts/eb-garamond-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "IM Fell English"; src: url("../fonts/im-fell-english-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "IM Fell English"; src: url("../fonts/im-fell-english-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "IM Fell English SC"; src: url("../fonts/im-fell-english-sc-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+
+:root {
+  --paper: #fbf8f1;
+  --card: #ffffff;
+  --ink: #2e2419;
+  --muted: #6e5e49;
+  --light: #c9b99c;
+  --gold: #a8833e;
+  --tab-character: #7e2a2a;
+  --tab-story: #2f6b5e;
+  --tab-locations: #b07a26;
+  --serif: "EB Garamond", Garamond, Georgia, serif;
+  --display: "IM Fell English", "EB Garamond", Georgia, serif;
+  --smallcaps: "IM Fell English SC", "EB Garamond", Georgia, serif;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #241a12;
+    --card: #2e2218;
+    --ink: #efe3cc;
+    --muted: #c4b294;
+    --light: #5e4b36;
+    --gold: #c9a45c;
+    --tab-character: #b8504a;
+    --tab-story: #5fa593;
+    --tab-locations: #d29a45;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+
+a { color: inherit; }
+a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+.page {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+}
+
+/* Title plate: double gold frame with diamond corners, like the portrait frame on p3 */
+.plate {
+  position: relative;
+  border: 1px solid var(--gold);
+  padding: 2.25rem 1.5rem 2rem;
+  text-align: center;
+}
+.plate::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid var(--gold);
+  opacity: .55;
+  pointer-events: none;
+}
+.plate .corner {
+  position: absolute;
+  width: 10px; height: 10px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+.plate .tl { top: -5px; left: -5px; }
+.plate .tr { top: -5px; right: -5px; }
+.plate .bl { bottom: -5px; left: -5px; }
+.plate .br { bottom: -5px; right: -5px; }
+
+.kicker {
+  font-family: var(--smallcaps);
+  letter-spacing: .08em;
+  color: var(--muted);
+  margin: 0;
+  font-size: 1rem;
+}
+
+h1 {
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--gold);
+  font-size: clamp(2.4rem, 9vw, 3.5rem);
+  line-height: 1.1;
+  margin: .35rem 0 .25rem;
+}
+
+.rule {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  max-width: 16rem;
+  margin: .75rem auto;
+}
+.rule::before, .rule::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--gold);
+}
+.rule span {
+  width: 7px; height: 7px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+
+.lede {
+  font-style: italic;
+  color: var(--muted);
+  margin: .5rem auto 0;
+  max-width: 30rem;
+}
+
+/* Section cards, each with a coloured tab like the book's page-edge tabs */
+.sections {
+  list-style: none;
+  padding: 0;
+  margin: 2.5rem 0 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.card {
+  position: relative;
+  display: block;
+  background: var(--card);
+  border: 1px solid var(--light);
+  border-left: 8px solid var(--tab, var(--gold));
+  padding: 1.1rem 1.25rem 1.15rem;
+  text-decoration: none;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+a.card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(46, 36, 25, .12); }
+
+.card h2 {
+  font-family: var(--smallcaps);
+  font-weight: 400;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  margin: 0 0 .3rem;
+  color: var(--tab, var(--ink));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .2rem .6rem;
+}
+.card p { margin: 0; color: var(--ink); }
+.card .note { margin-top: .45rem; font-size: .95rem; font-style: italic; color: var(--muted); }
+
+.badge {
+  display: inline-block;
+  padding: .05rem .5rem;
+  font-family: var(--serif);
+  font-size: .8rem;
+  letter-spacing: .04em;
+  vertical-align: middle;
+  border: 1px solid var(--light);
+  color: var(--muted);
+}
+
+.tab-story { --tab: var(--tab-story); }
+.tab-locations { --tab: var(--tab-locations); }
+.tab-character { --tab: var(--tab-character); }
+
+/* Inner pages */
+.back {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  font-style: italic;
+  color: var(--muted);
+  text-decoration: none;
+}
+.back:hover { text-decoration: underline; }
+
+.forging {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  border: 1px dashed var(--light);
+  text-align: center;
+  color: var(--muted);
+  font-style: italic;
+}
+
+footer {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--light);
+  font-size: .85rem;
+  color: var(--muted);
+  text-align: center;
+}
+footer p { margin: .3rem 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  a.card { transition: none; }
+  a.card:hover { transform: none; }
+}
